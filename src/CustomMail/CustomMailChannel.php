@@ -126,6 +126,16 @@ class CustomMailChannel
                         }
                         $mail->bcc($address);
                     }
+                    if(!empty($message->replyTo)){
+                        if (is_string($message->replyTo)) {
+                            $address = str_replace(',', ';', $message->replyTo);
+                            $address = str_replace(' ', '', $address);
+                            $address = explode(';', $address);
+                        } else {
+                            $address = $message->replyTo;
+                        }
+                        $mail->replyTo($address);
+                    }
                     $mail->subject($message->subject ?? null);
                     foreach ($bd_email->attachments as $attachment) {
                         $mail->attach(Storage::path($attachment->path), [
