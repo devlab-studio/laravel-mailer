@@ -132,7 +132,7 @@ class CustomMailChannel
                             $address = str_replace(' ', '', $address);
                             $address = explode(';', $address);
                         } else {
-                            $address = $message->replyTo;
+                            $address = $message->replyTo[0][0] ?? '';
                         }
                         $mail->replyTo($address);
                     }
